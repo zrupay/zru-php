@@ -1,9 +1,9 @@
 <?php
-require __DIR__ . '/Notification.php';
-require __DIR__ . '/ZRUClient.php';
+require __DIR__ . '/../src/ZRU/Notification.php';
+require __DIR__ . '/../src/ZRU/ZRUClient.php';
 
 // Define the path to your .env file
-$envFilePath = dirname(dirname(__DIR__)) . '/env.test';
+$envFilePath = dirname(__DIR__) . '/env.test';
 
 // Check if the file exists
 if (!file_exists($envFilePath)) {

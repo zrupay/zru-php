@@ -8,7 +8,7 @@ require_once('Resources.php');
 require_once('Notification.php');
 
 /**
- * ZRU - class used to manage the communication with MyChoice2Pay API
+ * ZRU - class used to manage the communication with Zru API
  */
 #[\AllowDynamicProperties]
 class ZRUClient
@@ -37,6 +37,14 @@ class ZRUClient
         $this->sale = new SaleResource($this->apiRequest, '/sale/', 'ZRU\Sale');
         $this->client = new ClientResource($this->apiRequest, '/client/', 'ZRU\Client');
         $this->wallet = new WalletResource($this->apiRequest, '/wallet/', 'ZRU\Wallet');
+    }
+
+    /**
+     * @return APIRequest
+     */
+    public function getApiRequest()
+    {
+        return $this->apiRequest;
     }
 
     /**

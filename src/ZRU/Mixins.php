@@ -74,7 +74,7 @@ class DeleteObjectItemMixin extends ObjectItemMixin
     {
         $id = $this->getId();
         $this->resource->delete($id);
-        $this->_deteled = true;
+        $this->_deleted = true;
     }
 }
 
@@ -162,7 +162,7 @@ class RefundCaptureVoidObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-    public function refund(Array $data = null)
+    public function refund(?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->refund($id, $data);
@@ -174,7 +174,7 @@ class RefundCaptureVoidObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-    public function capture(Array $data = null)
+    public function capture(?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->capture($id, $data);
@@ -186,7 +186,7 @@ class RefundCaptureVoidObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-    public function void(Array $data = null)
+    public function void(?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->void($id, $data);
@@ -205,7 +205,7 @@ class ChargeObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-    public function charge(Array $data = null)
+    public function charge(?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->charge($id, $data);
@@ -242,7 +242,7 @@ class CardShareObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-    public function card(string $gatewayCode, array $data = null)
+    public function card(string $gatewayCode, ?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->card($id, $gatewayCode, $this->payload);
@@ -254,7 +254,7 @@ class CardShareObjectItemMixin extends ObjectItemMixin
      * @param array $data
      * @return array Object item from server
      */
-     public function share(array $data = null)
+     public function share(?array $data = null)
     {
         $id = $this->getId();
         return $this->resource->share($id, $this->payload);
@@ -265,22 +265,21 @@ class CardShareObjectItemMixin extends ObjectItemMixin
  * Add property to get pay_url based on token
  */
 class PayURLMixin extends ObjectItemMixin
-{
-    const PAY_URL = 'https://pay.mychoice2pay.com/#/';
-    
+{    
     public function getPayUrl()
     {   
         if ($this->hasID() && $this->__isNotDeleted()) 
         {
-            $token = $this->payload->token;
-            return self::PAY_URL."{$token}";
+            return $this->payload->link;
         }
     }
     
     public function getIframeUrl()
     {   
-        $url = $this->getPayUrl();
-        return "{$url}/iframe";
+        if ($this->hasID() && $this->__isNotDeleted()) 
+        {
+            return $this->payload->link_iframe;
+        }
     }
 }
 

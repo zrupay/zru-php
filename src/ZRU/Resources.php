@@ -66,7 +66,7 @@ class AuthorizationResource extends CRResource
      * @param array $data
      * @return array Object item from server
      */
-    public function charge($resourceId, Array $data = null)
+    public function charge($resourceId, ?array $data = null)
     {
         return $this->cResourceMixin->charge($resourceId, $data);
     }
@@ -115,7 +115,7 @@ class SaleResource extends ReadOnlyResource
      * @param array $data
      * @return array Object item from server
      */
-    public function refund($resourceId, Array $data = null)
+    public function refund($resourceId, ?array $data = null)
     {
         return $this->rCVResourceMixin->refund($resourceId, $data);
     }
@@ -126,7 +126,7 @@ class SaleResource extends ReadOnlyResource
      * @param array $data
      * @return array Object item from server
      */
-    public function capture($resourceId, Array $data = null)
+    public function capture($resourceId, ?array $data = null)
     {
         return $this->rCVResourceMixin->capture($resourceId, $data);
     }
@@ -137,7 +137,7 @@ class SaleResource extends ReadOnlyResource
      * @param array $data
      * @return array Object item from server
      */
-    public function void($resourceId, Array $data = null)
+    public function void($resourceId, ?array $data = null)
     {
         return $this->rCVResourceMixin->void($resourceId, $data);
     }
@@ -166,7 +166,7 @@ class PayDataResource extends DetailOnlyResource
      * @param array $data
      * @return array Object item from server
      */
-    public function card(string $gatewayCode, array $data = null)
+    public function card(string $gatewayCode, ?array $data = null)
     {
         return $this->cardShareResourceMixin->card($gatewayCode, $data);
     }
@@ -177,7 +177,7 @@ class PayDataResource extends DetailOnlyResource
      * @param array $data
      * @return array Object item from server
      */
-    public function share(array $data = null)
+    public function share(?array $data = null)
     {
         return $this->cardShareResourceMixin->share($data);        
     }

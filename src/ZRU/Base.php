@@ -30,7 +30,7 @@ class Paginator
         } elseif (is_array($payload) && array_keys($payload) === range(0, count($payload) - 1)) {
             $this->initializeFromArray($payload, $objectItemClass, $resource);
         } else {
-            throw new InvalidArgumentException('Payload must be an object or an indexed array');
+            throw new \InvalidArgumentException('Payload must be an object or an indexed array');
         }
     }
 

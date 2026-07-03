@@ -65,7 +65,7 @@ class Authorization extends PayURLCRObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function charge(Array $data = null)
+    public function charge(?array $data = null)
     {
         $this->cMixin->payload = $this->payload;
         return $this->cMixin->charge($data);
@@ -116,7 +116,7 @@ class Sale extends ReadOnlyObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function refund(Array $data = null)
+    public function refund(?array $data = null)
     {
         $this->rCVMixin->payload = $this->payload;
         return $this->rCVMixin->refund($data);
@@ -128,7 +128,7 @@ class Sale extends ReadOnlyObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function capture(Array $data = null)
+    public function capture(?array $data = null)
     {
         $this->rCVMixin->payload = $this->payload;        
         return $this->rCVMixin->capture($data);
@@ -140,7 +140,7 @@ class Sale extends ReadOnlyObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function void(Array $data = null)
+    public function void(?array $data = null)
     {
         $this->rCVMixin->payload = $this->payload;        
         return $this->rCVMixin->void($data);
@@ -160,9 +160,9 @@ class PayData extends ReadOnlyObjectItem
      * @param array    $payload
      * @param string   $resource
      */
-    public function __construct ($payload, $resource) 
+    public function __construct ($payload, $resource)
     {
-        $this->cardShareMixin = new CardShareObjectItemMixin();
+        $this->cardShareMixin = new CardShareObjectItemMixin($payload, $resource);
         parent::__construct($payload, $resource);
     }
     
@@ -173,7 +173,7 @@ class PayData extends ReadOnlyObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function card(string $gatewayCode, array $data = null)
+    public function card(string $gatewayCode, ?array $data = null)
     {
         $this->cardShareMixin->payload = $this->payload;        
         return $this->cardShareMixin->card($gatewayCode, $data);
@@ -185,7 +185,7 @@ class PayData extends ReadOnlyObjectItem
      * @param array $data
      * @return array Object item from server
      */
-    public function share(array $data = null)
+    public function share(?array $data = null)
     {
         $this->cardShareMixin->payload = $this->payload;        
         return $this->cardShareMixin->share($data);        

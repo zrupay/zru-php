@@ -270,16 +270,23 @@ class NotificationData
         $sorted_keys = $this->_getSortedKeys($dict_obj);
 
         foreach ($sorted_keys as $key) {
-            if (in_array($key, self::NOTIFICATION_SIGNATURE_IGNORE_FIELDS) || strpos($key, '_') === 0 || $dict_obj[$key] === null) {
+            if (in_array($key, self::NOTIFICATION_SIGNATURE_IGNORE_FIELDS)
+                || strpos($key, '_') === 0
+                || $dict_obj[$key] === null
+                || !is_scalar($dict_obj[$key])) {
                 continue;
             }
             $text_to_sign .= $this->_cleanValue($dict_obj[$key]);
         }
 
-        $text_to_sign .= $this->zru->api_request->secret_key;
+        if (!isset($dict_obj[self::NOTIFICATION_SIGNATURE_PARAM]) || !is_string($dict_obj[self::NOTIFICATION_SIGNATURE_PARAM])) {
+            return false;
+        }
+
+        $text_to_sign .= $this->zru->getApiRequest()->getSecret();
         $signature = hash('sha256', $text_to_sign);
 
-        return $signature === $dict_obj[self::NOTIFICATION_SIGNATURE_PARAM];
+        return hash_equals($signature, $dict_obj[self::NOTIFICATION_SIGNATURE_PARAM]);
     }
 
     private function _getSortedKeys($dict_obj)
@@ -291,6 +298,13 @@ class NotificationData
 
     private function _cleanValue($value)
     {
+        if (is_bool($value)) {
+            // Match Python's str(bool).lower()
+            $value = $value ? 'true' : 'false';
+        } elseif (is_float($value) && floor($value) === $value && abs($value) < PHP_INT_MAX) {
+            // Match Python's str(float): whole floats keep one decimal (100.0)
+            $value = number_format($value, 1, '.', '');
+        }
         $value = (string)$value;
         $chars_to_replace = ['<', '>', '"', "'", '(', ')', '\\'];
         return trim(str_replace($chars_to_replace, ' ', $value));

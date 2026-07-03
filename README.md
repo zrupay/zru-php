@@ -127,7 +127,7 @@ Compiling from source code:
     $subscription->getIframeUrl() # Use this url to show an iframe in your site
 
     # Receive a notification
-    $notificationData = $zru->NotificationData(JSON_DICT_RECEIVED_FROM_MYCHOICE2PAY, $zru);
+    $notificationData = $zru->NotificationData(JSON_DICT_RECEIVED_FROM_ZRU, $zru);
     $notificationData->status == 'D'; # Paid
     $notificationData->transaction; # Get paid transaction
     $notificationData->sale; # Get generated sale
