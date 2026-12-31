@@ -1,7 +1,7 @@
 {
     "name": "zru/zru-php",
     "description": "PHP library for the ZRU API.",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "keywords": ["zru", "pay", "rest", "sdk", "api", "payments"],
     "type": "library",
     "license": "Apache-2.0",
